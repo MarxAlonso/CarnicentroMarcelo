@@ -16,6 +16,10 @@ export function Resenas({ slug, nombre }: { slug: string; nombre: string }) {
   const resenas = resenasDe(slug);
   const resumen = promedioDe(slug);
 
+  // Sin reseñas reales no se pinta nada: un bloque «todavía no hay opiniones»
+  // repetido en las 31 fichas es relleno, y el relleno cuenta en contra.
+  if (resenas.length === 0 || !resumen) return null;
+
   return (
     <section className="mt-14 border-t border-line pt-10" aria-labelledby="resenas-titulo">
       <div className="flex flex-col gap-2">

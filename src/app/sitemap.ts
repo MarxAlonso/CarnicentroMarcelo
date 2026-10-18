@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/site";
+import { PRECIOS_ACTUALIZADOS, SITE } from "@/lib/site";
 import { PILARES_LISTA } from "@/lib/pilares";
 import { postsPublicados } from "@/content/posts";
 import { CATALOGO } from "@/content/catalogo";
@@ -13,20 +13,29 @@ import { CATALOGO } from "@/content/catalogo";
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => new URL(path, SITE.url).toString();
-  const hoy = new Date();
+  // Fechas reales y estables. Con `new Date()` todas las URL decían haber
+  // cambiado en cada build, y Google acaba ignorando un `lastmod` que miente.
+  const precios = new Date(PRECIOS_ACTUALIZADOS);
+  const ultimoArticulo = postsPublicados.reduce(
+    (max, p) => Math.max(max, new Date(p.actualizado ?? p.publicado).getTime()),
+    0
+  );
 
   const estaticas: MetadataRoute.Sitemap = [
-    { url: url("/"), lastModified: hoy, changeFrequency: "weekly", priority: 1 },
-    { url: url("/nosotros"), lastModified: hoy, changeFrequency: "monthly", priority: 0.6 },
-    { url: url("/contacto"), lastModified: hoy, changeFrequency: "monthly", priority: 0.7 },
-    { url: url("/blog"), lastModified: hoy, changeFrequency: "weekly", priority: 0.8 },
+    { url: url("/"), lastModified: precios, changeFrequency: "weekly", priority: 1 },
+    { url: url("/nosotros"), lastModified: precios, changeFrequency: "monthly", priority: 0.6 },
+    { url: url("/contacto"), lastModified: precios, changeFrequency: "monthly", priority: 0.7 },
+    { url: url("/blog"), lastModified: new Date(ultimoArticulo), changeFrequency: "weekly", priority: 0.8 },
+    { url: url("/carniceria-en-san-martin-de-porres"), lastModified: precios, changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/calculadora-de-parrilla"), lastModified: precios, changeFrequency: "monthly", priority: 0.7 },
+    { url: url("/glosario-de-cortes"), lastModified: precios, changeFrequency: "monthly", priority: 0.7 },
     { url: url("/politica-de-privacidad"), changeFrequency: "yearly", priority: 0.2 },
   ];
 
   // Los pilares son el destino de todo el enlazado interno: prioridad alta.
   const pilares: MetadataRoute.Sitemap = PILARES_LISTA.map((p) => ({
     url: url(p.ruta),
-    lastModified: hoy,
+    lastModified: precios,
     changeFrequency: "weekly" as const,
     priority: 0.9,
   }));
@@ -42,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // vivia dentro de un filtro de JavaScript, sin URL propia.
   const fichas: MetadataRoute.Sitemap = CATALOGO.map((corte) => ({
     url: url(corte.ruta),
-    lastModified: hoy,
+    lastModified: precios,
     changeFrequency: "weekly" as const,
     priority: 0.8,
   }));

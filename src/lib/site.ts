@@ -24,24 +24,49 @@ export const SITE = {
 } as const;
 
 /**
- * PENDIENTE — dato que depende de Carnicentro Marcelo.
+ * Dirección del local, tal como la declaró el negocio.
  *
- * Sin dirección exacta no se puede emitir `LocalBusiness` con `address`, que es
- * lo que Google usa para la ficha del negocio y para "carnicería cerca de mí".
- * Mientras `street` esté vacío, `buildLocalBusinessSchema()` omite el bloque de
- * dirección en vez de publicar un dato inventado.
+ * De aquí salen el pie de página, el mapa, la página de contacto y el
+ * `LocalBusiness` del JSON-LD, que es lo que Google usa para la ficha del
+ * negocio y para «carnicería cerca de mí».
+ *
+ * Pendiente que solo el negocio puede aportar:
+ *   · `lat` y `lng`: las coordenadas. El mapa funciona sin ellas (busca por
+ *     nombre y dirección), pero con ellas el schema gana el bloque `geo`.
  */
 export const ADDRESS = {
-  street: "",
-  district: "",
+  street: "Jr. Mártir Olaya N° 396",
+  district: "San Martín de Porres",
+  /** Zona por la que el barrio es conocido; se usa en textos, no en el schema. */
+  zona: "Caquetá",
   city: "Lima",
   region: "Lima",
-  postalCode: "",
+  postalCode: "15102",
   country: "PE",
-  /** Coordenadas del local, para el mapa y el schema. */
   lat: null as number | null,
   lng: null as number | null,
 } as const;
+
+/** «Jr. Mártir Olaya N° 396, Lima 15102». */
+export function direccionCompleta() {
+  const ciudad = [ADDRESS.district, ADDRESS.city].filter(Boolean).join(", ");
+  return `${ADDRESS.street}, ${ciudad}${ADDRESS.postalCode ? ` ${ADDRESS.postalCode}` : ""}`;
+}
+
+/**
+ * Enlaces a Google Maps sin API key. Se busca por nombre del negocio más
+ * dirección: si la ficha de Google coincide, el pin cae sobre ella; si no, cae
+ * sobre la dirección.
+ */
+const consultaMapa = () =>
+  encodeURIComponent(
+    [SITE.name, ADDRESS.street, ADDRESS.district, ADDRESS.city, "Perú"].filter(Boolean).join(", ")
+  );
+
+export const mapaEmbedUrl = () => `https://www.google.com/maps?q=${consultaMapa()}&output=embed`;
+export const mapaUrl = () => `https://www.google.com/maps/search/?api=1&query=${consultaMapa()}`;
+export const comoLlegarUrl = () =>
+  `https://www.google.com/maps/dir/?api=1&destination=${consultaMapa()}`;
 
 export const HOURS = [
   { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "07:00", closes: "14:00" },
@@ -100,4 +125,13 @@ export function whatsappUrl(mensaje?: string) {
 
 export function absoluteUrl(path = "/") {
   return new URL(path, SITE.url).toString();
+}
+
+/** «13 de septiembre de 2026» a partir de una fecha ISO. */
+export function fechaLarga(iso: string) {
+  return new Date(`${iso}T12:00:00`).toLocaleDateString("es-PE", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 }

@@ -1,13 +1,28 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import ImportanciaCarne from "@/common/BlogComp/ImportanciaCarne/ImportanciaCarne";
-import BeneficiosNutritivos from "@/common/BlogComp/BeneficiosNutritivos/BeneficiosNutritivos";
-import BeneficiosGym from "@/common/BlogComp/BeneficiosGym/BeneficiosGym";
+import HierroZincB12 from "@/common/BlogComp/HierroZincB12/HierroZincB12";
+import NutricionPorCorte from "@/common/BlogComp/NutricionPorCorte/NutricionPorCorte";
+import ProteinaYEntrenamiento from "@/common/BlogComp/ProteinaYEntrenamiento/ProteinaYEntrenamiento";
 import CortesDeRes from "@/common/BlogComp/CortesDeRes/CortesDeRes";
 import CortePorPlato from "@/common/BlogComp/CortePorPlato/CortePorPlato";
 import TiposCarneMolida from "@/common/BlogComp/TiposCarneMolida/TiposCarneMolida";
 import CortesDeCerdo from "@/common/BlogComp/CortesDeCerdo/CortesDeCerdo";
+import PrecioKiloRes from "@/common/BlogComp/PrecioKiloRes/PrecioKiloRes";
+import PrecioKiloCerdo from "@/common/BlogComp/PrecioKiloCerdo/PrecioKiloCerdo";
+import QueCorteChicharron from "@/common/BlogComp/QueCorteChicharron/QueCorteChicharron";
+import CuantaCarneParrilla from "@/common/BlogComp/CuantaCarneParrilla/CuantaCarneParrilla";
+import MejoresCortesParrilla from "@/common/BlogComp/MejoresCortesParrilla/MejoresCortesParrilla";
+import ConservarCarne from "@/common/BlogComp/ConservarCarne/ConservarCarne";
+import CerdoNavidad from "@/common/BlogComp/CerdoNavidad/CerdoNavidad";
+import LomoBifeCuadril from "@/common/BlogComp/LomoBifeCuadril/LomoBifeCuadril";
+import AblandarCarne from "@/common/BlogComp/AblandarCarne/AblandarCarne";
+import CarneFresca from "@/common/BlogComp/CarneFresca/CarneFresca";
+import PuntoYTiempos from "@/common/BlogComp/PuntoYTiempos/PuntoYTiempos";
+import LomoSaltado from "@/common/BlogComp/LomoSaltado/LomoSaltado";
+import PlatosPorRegion from "@/common/BlogComp/PlatosPorRegion/PlatosPorRegion";
+import CarneParaCaldo from "@/common/BlogComp/CarneParaCaldo/CarneParaCaldo";
+import ChuletaJugosa from "@/common/BlogComp/ChuletaJugosa/ChuletaJugosa";
 import { ArticulosDelPilar } from "@/components/Pilar/ArticulosDelPilar";
 import { PILARES } from "@/lib/pilares";
 import { getPost, postsPublicados } from "@/content/posts";
@@ -23,13 +38,28 @@ import Link from "next/link";
  * escribir su componente y añadir la entrada aquí.
  */
 const CUERPOS: Record<string, React.ComponentType> = {
-  "importancia-carne-res": ImportanciaCarne,
-  "beneficios-nutritivos-carne-res": BeneficiosNutritivos,
-  "beneficios-carne-gym": BeneficiosGym,
+  "importancia-carne-res": HierroZincB12,
+  "beneficios-nutritivos-carne-res": NutricionPorCorte,
+  "beneficios-carne-gym": ProteinaYEntrenamiento,
   "cortes-de-carne-de-res-peru": CortesDeRes,
   "que-corte-de-res-para-cada-plato": CortePorPlato,
   "tipos-de-carne-molida": TiposCarneMolida,
   "panceta-bondiola-chuleta-cual-elegir": CortesDeCerdo,
+  "precio-kilo-carne-de-res-lima": PrecioKiloRes,
+  "precio-kilo-carne-de-cerdo-lima": PrecioKiloCerdo,
+  "que-corte-para-chicharron": QueCorteChicharron,
+  "cuanta-carne-por-persona-parrilla": CuantaCarneParrilla,
+  "mejores-cortes-para-parrilla": MejoresCortesParrilla,
+  "como-conservar-carne-fresca": ConservarCarne,
+  "cerdo-para-navidad-lima": CerdoNavidad,
+  "lomo-fino-bife-o-cuadril": LomoBifeCuadril,
+  "como-ablandar-la-carne-dura": AblandarCarne,
+  "como-saber-si-la-carne-esta-fresca": CarneFresca,
+  "punto-de-coccion-y-tiempos-por-corte": PuntoYTiempos,
+  "lomo-saltado-receta-del-carnicero": LomoSaltado,
+  "platos-del-peru-con-res-y-cerdo-por-region": PlatosPorRegion,
+  "carne-para-caldo-sopa-y-sancochado": CarneParaCaldo,
+  "chuleta-de-cerdo-jugosa": ChuletaJugosa,
 };
 
 /** Genera una ruta estática por artículo en el build. */

@@ -2,7 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { FaWhatsapp } from 'react-icons/fa';
 import { GiCow, GiPig, GiMeat } from 'react-icons/gi';
-import { MdPhone } from 'react-icons/md';
+import { MdPhone, MdLocationOn } from 'react-icons/md';
+import { direccionCompleta, mapaUrl } from '@/lib/site';
 //MdEmail, MdLocationOn
 export const Footer = () => {
     return (
@@ -50,6 +51,21 @@ export const Footer = () => {
                                     <GiPig className="text-brand-ink" /> Contacto
                                 </Link>
                             </li>
+                            <li>
+                                <Link href="/carniceria-en-san-martin-de-porres" className="text-ink-muted hover:text-brand-ink transition-colors flex items-center gap-2">
+                                    <MdLocationOn className="text-brand-ink" /> Cómo llegar
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/calculadora-de-parrilla" className="text-ink-muted hover:text-brand-ink transition-colors flex items-center gap-2">
+                                    <GiMeat className="text-brand-ink" /> Calculadora de parrilla
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/glosario-de-cortes" className="text-ink-muted hover:text-brand-ink transition-colors flex items-center gap-2">
+                                    <GiCow className="text-brand-ink" /> Cortes y equivalencias
+                                </Link>
+                            </li>
                         </ul>
                     </div>
 
@@ -75,9 +91,11 @@ export const Footer = () => {
                                 <MdEmail className="text-brand-ink" />
                                 <a href="mailto:contacto@carnicentro.com" className="hover:text-brand-ink transition-colors">contacto@carnicentro.com</a>
                             </li>*/}
-                            <li className="flex items-center gap-2 text-ink-muted">
-                                {/*<MdLocationOn className="text-brand-ink" />
-                                <span>Av. Principal 123, Lima</span>*/}
+                            <li className="flex items-start gap-2 text-ink-muted">
+                                <MdLocationOn className="mt-1 shrink-0 text-brand-ink" />
+                                <a href={mapaUrl()} target="_blank" rel="noopener noreferrer" className="hover:text-brand-ink transition-colors">
+                                    {direccionCompleta()}
+                                </a>
                             </li>
                             <li className="mt-4">
                                 <a href="https://wa.me/51984620910" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2 rounded-lg hover:bg-brand-deep transition-colors">

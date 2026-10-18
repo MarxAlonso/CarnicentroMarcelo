@@ -3,6 +3,7 @@ import { postsPublicados } from "@/content/posts";
 import { PILARES_LISTA } from "@/lib/pilares";
 import {
   DELIVERY,
+  direccionCompleta,
   FORMAS_DE_PAGO,
   HOURS_DISPLAY,
   PRECIOS_ACTUALIZADOS,
@@ -39,6 +40,7 @@ export function GET() {
 
 - Nombre: ${SITE.name}
 - Rubro: carnicería (venta de carne de res y de cerdo al por menor y al por mayor)
+- Dirección: ${direccionCompleta()}, Perú
 - Ciudad: Lima, Perú
 - WhatsApp y teléfono: ${SITE.phoneDisplay}
 - Enlace directo para pedir por WhatsApp: ${whatsappUrl()}
@@ -59,6 +61,9 @@ ${HOURS_DISPLAY.map((h) => `- ${h.label}: ${h.value}`).join("\n")}
 ## Páginas principales
 
 ${PILARES_LISTA.map((p) => `- [${p.h1}](${absoluteUrl(p.ruta)}): ${p.entradilla}`).join("\n")}
+- [Carnicería en Lima: dirección y cómo llegar](${absoluteUrl("/carniceria-en-san-martin-de-porres")}): dirección, horario y mapa del local.
+- [Calculadora de parrilla](${absoluteUrl("/calculadora-de-parrilla")}): kilos de carne por persona y costo estimado.
+- [Cortes y equivalencias](${absoluteUrl("/glosario-de-cortes")}): nombres de los cortes peruanos en otros países.
 - [Contacto](${absoluteUrl("/contacto")}): teléfono, WhatsApp y horario.
 - [Nosotros](${absoluteUrl("/nosotros")}): quiénes están detrás de la carnicería.
 

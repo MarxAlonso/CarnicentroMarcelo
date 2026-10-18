@@ -110,6 +110,7 @@ const SABER_RES: Record<string, Partial<Corte>> = {
     tiempo: "5 a 7 minutos",
     porPersona: "180 g",
     grasa: "Baja",
+    consejo: "Sale de la paleta, una zona que trabaja más que el lomo: cortado fino y contra la fibra rinde un bistec tierno por mucho menos.",
   },
   "Asado de Pejerrey": {
     platos: ["Asado a la olla", "Carne al jugo"],
@@ -125,6 +126,7 @@ const SABER_RES: Record<string, Partial<Corte>> = {
     tiempo: "1 hora y media",
     porPersona: "180 g",
     grasa: "Media",
+    consejo: "Pídelo en una sola pieza y córtalo al servir: entero retiene mejor sus jugos que si se cocina en trozos.",
   },
   "Guiso de Paleta": {
     platos: ["Seco de res", "Estofado", "Carapulcra"],
@@ -141,8 +143,10 @@ const SABER_RES: Record<string, Partial<Corte>> = {
     tiempo: "6 a 8 minutos",
     porPersona: "200 g",
     grasa: "Baja",
+    consejo: "Plancha bien caliente y sin moverlo hasta que selle. Es una lonja delgada: pasados los minutos indicados se endurece.",
   },
   Aguja: {
+    equivalencias: "Aguja en Argentina y México · Chuck en EE. UU.",
     platos: ["Guisos largos", "Carne desmenuzada"],
     coccion: "Olla, cocción lenta",
     tiempo: "2 horas",
@@ -157,8 +161,10 @@ const SABER_RES: Record<string, Partial<Corte>> = {
     tiempo: "20 a 30 minutos",
     porPersona: "200 g",
     grasa: "Alta",
+    consejo: "Tiene fibra larga y bastante grasa. Córtala contra la fibra al servir; con fuego demasiado fuerte se endurece.",
   },
   "Osobuco de pierna": {
+    equivalencias: "Osso buco en Italia · Osobuco en Argentina y España · Chambarete en México · Shank en EE. UU.",
     platos: ["Osobuco al vino", "Sopas sustanciosas"],
     coccion: "Olla, cocción lenta",
     tiempo: "2 horas",
@@ -181,6 +187,7 @@ const SABER_RES: Record<string, Partial<Corte>> = {
     tiempo: "1 hora y media",
     porPersona: "170 g",
     grasa: "Media",
+    consejo: "Tiene mucho tejido conectivo, así que pide cocción húmeda y larga. En olla a presión el tiempo se acorta bastante.",
   },
   "Cordoncito de Lomo": {
     platos: ["Saltados rápidos", "Brochetas"],
@@ -188,6 +195,7 @@ const SABER_RES: Record<string, Partial<Corte>> = {
     tiempo: "2 a 4 minutos",
     porPersona: "150 g",
     grasa: "Baja",
+    consejo: "Es una tira delgada y alargada: cortada en trozos va bien en brochetas y saltados, siempre en pocos minutos.",
   },
   Entraña: {
     platos: ["Parrilla a fuego fuerte"],
@@ -205,6 +213,7 @@ const SABER_RES: Record<string, Partial<Corte>> = {
     tiempo: "2 a 3 horas",
     porPersona: "250 g",
     grasa: "Media",
+    consejo: "Está listo cuando el tenedor entra sin resistencia. Si la hebra ofrece oposición, le falta olla.",
   },
   Falda: {
     platos: ["Sancochado", "Puchero"],
@@ -212,6 +221,7 @@ const SABER_RES: Record<string, Partial<Corte>> = {
     tiempo: "2 horas",
     porPersona: "250 g",
     grasa: "Media",
+    consejo: "Fibra larga: una vez cocida, córtala siempre contra la fibra o quedará hilachosa.",
   },
   Costilla: {
     platos: ["Caldo", "Sancochado", "Parrilla lenta"],
@@ -219,8 +229,10 @@ const SABER_RES: Record<string, Partial<Corte>> = {
     tiempo: "2 horas",
     porPersona: "300 g con hueso",
     grasa: "Alta",
+    consejo: "Hueso y grasa dan el sabor al caldo. Enfríalo y retira la capa de grasa solidificada para dejarlo limpio.",
   },
   "Osobuco de brazo": {
+    equivalencias: "Osso buco en Italia · Osobuco en Argentina y España · Chambarete en México · Shank en EE. UU.",
     platos: ["Caldo de res", "Sopa criolla"],
     coccion: "Olla, cocción lenta",
     tiempo: "2 a 3 horas",
@@ -250,6 +262,7 @@ const SABER_RES: Record<string, Partial<Corte>> = {
 /** Lo mismo para cerdo. */
 const SABER_CERDO: Record<string, Partial<Corte>> = {
   "Panceta Especial": {
+    equivalencias: "Pork belly en EE. UU. · Panza de cerdo en México · Panceta fresca en España",
     platos: ["Chicharrón", "Panceta crocante", "Parrilla"],
     coccion: "Fritura, horno o parrilla",
     tiempo: "40 a 60 minutos",
@@ -258,13 +271,16 @@ const SABER_CERDO: Record<string, Partial<Corte>> = {
     consejo: "Las capas alternadas de carne y grasa son exactamente lo que produce el chicharrón. No hay sustituto real.",
   },
   Panceta: {
+    equivalencias: "Pork belly en EE. UU. · Panza de cerdo en México · Panceta fresca en España",
     platos: ["Chicharrón de comercio", "Frejoles"],
     coccion: "Fritura o guiso",
     tiempo: "40 a 60 minutos",
     porPersona: "280 g",
     grasa: "Alta",
+    consejo: "Para frejoles, donde la panceta solo aporta sabor, no necesitas la especial.",
   },
   "Pierna sin hueso": {
+    equivalencias: "Fresh ham o pierna fresca en EE. UU. · Pierna de cerdo en México y Argentina",
     platos: ["Pierna al horno", "Lechón", "Sánguche"],
     coccion: "Horno lento",
     tiempo: "2 a 3 horas",
@@ -273,6 +289,7 @@ const SABER_CERDO: Record<string, Partial<Corte>> = {
     consejo: "Es magra, así que se seca con facilidad: conviene hornearla cubierta y destapar solo al final para dorar.",
   },
   "Bondiola sin hueso": {
+    equivalencias: "Bondiola en Argentina y Uruguay · Pork shoulder o Boston butt en EE. UU.",
     platos: ["Bondiola al horno", "Pulled pork", "Parrilla"],
     coccion: "Horno lento o parrilla",
     tiempo: "2 a 3 horas",
@@ -290,6 +307,7 @@ const SABER_CERDO: Record<string, Partial<Corte>> = {
     consejo: "El corte más económico del mostrador, y en adobo no se nota la diferencia con uno caro.",
   },
   "Chuleta de Lomo": {
+    equivalencias: "Pork loin chop en EE. UU. · Chuleta de cerdo en México, Argentina y España",
     platos: ["Chuleta a la plancha"],
     coccion: "Plancha o parrilla rápida",
     tiempo: "6 a 8 minutos",
@@ -361,4 +379,28 @@ export function cortesRelacionados(corte: Corte, cantidad = 3) {
     (c) => c.tipo === corte.tipo && c.categoria !== corte.categoria && c.slug !== corte.slug
   );
   return [...mismaCategoria, ...resto].slice(0, cantidad);
+}
+
+/** Gramos de carne cruda por persona de un corte, si el catálogo lo declara. */
+export function gramosPorPersona(corte: Corte): number | null {
+  const g = parseInt(corte.porPersona ?? "", 10);
+  return Number.isFinite(g) ? g : null;
+}
+
+/** Lo que cuesta la porción de una persona. Compara mejor que el precio por kilo. */
+export function costoPorPersona(corte: Corte): number | null {
+  const g = gramosPorPersona(corte);
+  return g === null ? null : (corte.precio * g) / 1000;
+}
+
+export const soles = (n: number) => `S/ ${n.toFixed(2)}`;
+
+export function corteDe(nombre: string) {
+  return CATALOGO.find((c) => c.nombre === nombre);
+}
+
+/** Kilos a pedir para `personas`, redondeados hacia arriba al medio kilo. */
+export function kilosPara(corte: Corte, personas: number): number | null {
+  const g = gramosPorPersona(corte);
+  return g === null ? null : Math.ceil(((g * personas) / 1000) * 2) / 2;
 }

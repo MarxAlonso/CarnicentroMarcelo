@@ -140,6 +140,11 @@ export default function PoliticaPrivacidadPage() {
               <strong>Google AdSense</strong>, para mostrar anuncios, como se explica arriba.
             </li>
             <li>
+              <strong>Google Maps</strong>, para mostrar la ubicación del local en las páginas de
+              contacto y de cómo llegar. Al cargar el mapa, Google puede recibir tu dirección IP y
+              guardar cookies.
+            </li>
+            <li>
               <strong>WhatsApp</strong>, cuando decides escribirnos. Lo que envíes por ahí está
               sujeto también a la política de privacidad de WhatsApp.
             </li>

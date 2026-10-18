@@ -47,7 +47,13 @@ export const NavbarMenu: MenuItem[] = [
   },
   {
     id: 5,
-    title: 'Blog',
-    link: '/blog',
+    title: 'Guías',
+    link: '#',
+    submenu: [
+      { title: 'Blog de carnes', link: '/blog' },
+      { title: 'Calculadora de parrilla', link: '/calculadora-de-parrilla' },
+      { title: 'Cortes y equivalencias', link: '/glosario-de-cortes' },
+      { title: 'Cómo llegar', link: '/carniceria-en-san-martin-de-porres' },
+    ],
   },
 ];

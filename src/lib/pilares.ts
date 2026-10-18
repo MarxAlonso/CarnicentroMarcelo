@@ -78,7 +78,7 @@ export const PILARES: Record<Pilar, PilarDef> = {
     objetivo: "precio carne de cerdo Lima",
     h1: "Carne de cerdo en Lima: cortes y precio por kilo",
     entradilla:
-      "Trabajamos ocho cortes de cerdo fresco con precio por kilo publicado: panceta, bondiola, chuleta, pierna y brazuelo, entre otros. Para chicharrón, horno o parrilla, y con pedidos de campaña en Navidad y Año Nuevo.",
+      "Trabajamos siete cortes de cerdo fresco con precio por kilo publicado: panceta, bondiola, chuleta, pierna y brazuelo, entre otros. Para chicharrón, horno o parrilla, y con pedidos de campaña en Navidad y Año Nuevo.",
     faqs: [
       {
         pregunta: "¿Cuánto cuesta el kilo de carne de cerdo?",

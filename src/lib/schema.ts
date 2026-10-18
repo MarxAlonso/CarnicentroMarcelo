@@ -5,7 +5,16 @@
  * visible en la página. Un `FAQPage` cuyas preguntas no aparecen en pantalla, o
  * un precio distinto al de la tabla, es motivo de penalización manual.
  */
-import { SITE, ADDRESS, HOURS, DISTRITOS, FORMAS_DE_PAGO, absoluteUrl, whatsappUrl } from "./site";
+import {
+  SITE,
+  ADDRESS,
+  HOURS,
+  DISTRITOS,
+  FORMAS_DE_PAGO,
+  absoluteUrl,
+  mapaUrl,
+  whatsappUrl,
+} from "./site";
 
 type Json = Record<string, unknown>;
 
@@ -80,6 +89,7 @@ export function buildLocalBusinessSchema(): Json {
       postalCode: ADDRESS.postalCode || undefined,
       addressCountry: ADDRESS.country,
     };
+    schema.hasMap = mapaUrl();
   }
 
   if (ADDRESS.lat !== null && ADDRESS.lng !== null) {
