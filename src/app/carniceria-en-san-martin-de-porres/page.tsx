@@ -6,6 +6,7 @@ import { MapaUbicacion } from "@/components/Ubicacion/MapaUbicacion";
 import { CATALOGO, cortesPorTipo } from "@/content/catalogo";
 import {
   ADDRESS,
+  ALIAS,
   FORMAS_DE_PAGO,
   HOURS_DISPLAY,
   SITE,
@@ -44,6 +45,10 @@ const FAQS: Faq[] = [
   {
     pregunta: `¿Hay una carnicería en ${zona}, ${distrito}?`,
     respuesta: `Sí: ${SITE.name} atiende en ${ADDRESS.street}, en ${zona}. Vendemos carne de res y de cerdo fresca, con el precio por kilo publicado en esta web, y también hacemos entregas a domicilio coordinadas por WhatsApp.`,
+  },
+  {
+    pregunta: `¿${SITE.name} es lo mismo que ${ALIAS[2]} o ${ALIAS[0]}?`,
+    respuesta: `Sí. ${SITE.name} es la carnicería de ${zona}, en ${distrito}, y mucha gente la busca como ${ALIAS.join(", ")}. Es un negocio peruano, con local en ${ADDRESS.street}, Lima.`,
   },
   {
     pregunta: "¿Qué horario tiene la carnicería?",
@@ -98,6 +103,9 @@ export default function CarniceriaEnLimaPage() {
             {SITE.name} está en <strong>{direccionCompleta()}</strong>, en la zona de {zona}. Vendemos {CATALOGO.length}{" "}
             cortes frescos de res y de cerdo con el precio por kilo publicado, abrimos de lunes a
             domingo y también llevamos el pedido a domicilio.
+          </p>
+          <p className="mt-3 text-sm text-ink-muted">
+            También nos buscan como {ALIAS.join(", ")}: somos el mismo local.
           </p>
         </div>
       </section>

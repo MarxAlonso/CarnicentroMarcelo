@@ -3,7 +3,7 @@ import Image from "next/image";
 import { FaWhatsapp } from 'react-icons/fa';
 import { GiCow, GiPig, GiMeat } from 'react-icons/gi';
 import { MdPhone, MdLocationOn } from 'react-icons/md';
-import { direccionCompleta, mapaUrl } from '@/lib/site';
+import { ALIAS, direccionCompleta, mapaUrl } from '@/lib/site';
 //MdEmail, MdLocationOn
 export const Footer = () => {
     return (
@@ -24,7 +24,7 @@ export const Footer = () => {
                                 className="h-16 w-auto rounded-xl object-contain shadow-lg"
                             />
                         </div>
-                        <p className="text-ink-muted">Ofrecemos la mejor calidad en carnes de res y cerdo. Nuestra experiencia y dedicación nos respaldan para brindarle los mejores cortes.</p>
+                        <p className="text-ink-muted">Carnicería en Caquetá, San Martín de Porres (Lima, Perú). También conocida como {ALIAS.join(", ")}. Carne de res y cerdo fresca, con precio por kilo publicado.</p>
                     </div>
 
                     {/* Enlaces rápidos */}

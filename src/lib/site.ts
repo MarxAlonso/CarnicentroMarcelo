@@ -13,7 +13,7 @@ export const SITE = {
   url: "https://carnicentromarcelo.com",
   locale: "es_PE",
   description:
-    "Carnicería en Lima con cortes frescos de res y cerdo. Precios por kilo, delivery coordinado y atención directa por WhatsApp.",
+    "Carnicería en Caquetá, San Martín de Porres (Lima, Perú) con cortes frescos de res y cerdo. Precios por kilo, delivery y pedidos por WhatsApp.",
   phone: "+51984620910",
   phoneDisplay: "+51 984 620 910",
   /** Como lo marca y lo dicta alguien desde Lima, sin prefijo de país. */
@@ -22,6 +22,26 @@ export const SITE = {
   logo: "/logo-carnicentromarcelo.png",
   ogImage: "/logo-carnicentromarcelo.png",
 } as const;
+
+/**
+ * Otros nombres con los que la gente busca el negocio.
+ *
+ * Search Console lo muestra claro: «carnicería marcelo», «carnes marcelo» y
+ * «carnicentro caquetá» suman más impresiones que el nombre oficial. Si estas
+ * variantes no aparecen en el título, el schema (`alternateName`) y el texto
+ * visible, Google y los asistentes de IA no tienen cómo saber que son el
+ * mismo sitio. Solo nombres reales por los que ya preguntan; nada inventado.
+ */
+export const ALIAS = ["Carnicería Marcelo", "Carnes Marcelo", "Carnicentro Caquetá"] as const;
+
+/**
+ * PENDIENTE — enlace a la ficha de Google Business Profile (el que da
+ * «Compartir» en Google Maps, o el corto `https://g.page/...`).
+ *
+ * Con él, el schema declara `sameAs` y Google puede unir la web con la ficha
+ * sin ambigüedad. Vacío = no se emite.
+ */
+export const GOOGLE_BUSINESS_URL = "";
 
 /**
  * Dirección del local, tal como la declaró el negocio.

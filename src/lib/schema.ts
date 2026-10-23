@@ -8,6 +8,8 @@
 import {
   SITE,
   ADDRESS,
+  ALIAS,
+  GOOGLE_BUSINESS_URL,
   HOURS,
   DISTRITOS,
   FORMAS_DE_PAGO,
@@ -32,6 +34,7 @@ export function buildLocalBusinessSchema(): Json {
     additionalType: "http://www.productontology.org/id/Butcher",
     "@id": BUSINESS_ID,
     name: SITE.name,
+    alternateName: [...ALIAS],
     description: SITE.description,
     url: SITE.url,
     telephone: SITE.phone,
@@ -92,13 +95,25 @@ export function buildLocalBusinessSchema(): Json {
     schema.hasMap = mapaUrl();
   }
 
+  if (GOOGLE_BUSINESS_URL) {
+    schema.sameAs = [GOOGLE_BUSINESS_URL];
+  }
+
   if (ADDRESS.lat !== null && ADDRESS.lng !== null) {
     schema.geo = { "@type": "GeoCoordinates", latitude: ADDRESS.lat, longitude: ADDRESS.lng };
   }
 
-  schema.areaServed = DISTRITOS.length
-    ? DISTRITOS.map((d) => ({ "@type": "City", name: d, containedInPlace: { "@type": "City", name: "Lima" } }))
-    : { "@type": "City", name: "Lima" };
+  // Mientras no haya lista de reparto, al menos el distrito del local y Lima:
+  // es lo que responde a «carnicería en San Martín de Porres».
+  const distritos = DISTRITOS.length ? DISTRITOS : [ADDRESS.district].filter(Boolean);
+  schema.areaServed = [
+    { "@type": "City", name: "Lima", containedInPlace: { "@type": "Country", name: "Perú" } },
+    ...distritos.map((d) => ({
+      "@type": "City",
+      name: d,
+      containedInPlace: { "@type": "City", name: "Lima" },
+    })),
+  ];
 
   return schema;
 }
@@ -109,6 +124,7 @@ export function buildOrganizationSchema(): Json {
     "@type": "Organization",
     "@id": ORGANIZATION_ID,
     name: SITE.name,
+    alternateName: [...ALIAS],
     url: SITE.url,
     logo: absoluteUrl(SITE.logo),
     telephone: SITE.phone,

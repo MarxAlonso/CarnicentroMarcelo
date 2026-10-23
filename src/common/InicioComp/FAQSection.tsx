@@ -3,6 +3,11 @@ import { FaChevronDown } from 'react-icons/fa';
 import { buildFaqSchema, jsonLd, type Faq } from '@/lib/schema';
 import { DELIVERY, FORMAS_DE_PAGO, HOURS_DISPLAY, SITE } from '@/lib/site';
 import { BotonWhatsApp } from '@/components/WhatsApp/BotonWhatsApp';
+import { cortesPorTipo } from '@/content/catalogo';
+
+const bistecs = cortesPorTipo('res').filter((c) => c.categoria === 'Bistecks');
+const bistecMin = Math.min(...bistecs.map((c) => c.precio));
+const bistecMax = Math.max(...bistecs.map((c) => c.precio));
 
 /**
  * Componente de servidor.
@@ -34,6 +39,10 @@ const faqs: Faq[] = [
   {
     pregunta: "¿Hacen delivery de carne en Lima?",
     respuesta: `Sí. Llevamos carne de res y cerdo fresca a domicilio en Lima. El pedido se arma por WhatsApp al ${SITE.phoneLocal}, se confirma con un día de anticipación y se entrega empacado y porcionado.`
+  },
+  {
+    pregunta: "¿Cuánto está el kilo de bistec?",
+    respuesta: `Entre S/ ${bistecMin.toFixed(2)} y S/ ${bistecMax.toFixed(2)} el kilo, según el corte: corazón de paleta y bola de lomo en el rango bajo; bife y lomo fino en el alto. La tabla completa está en la página de precio del kilo de bistec en Lima.`
   },
   {
     pregunta: "¿Qué formas de pago aceptan?",

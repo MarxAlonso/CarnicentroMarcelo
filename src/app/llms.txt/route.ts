@@ -2,6 +2,7 @@ import { CATALOGO, cortesPorTipo, type Corte } from "@/content/catalogo";
 import { postsPublicados } from "@/content/posts";
 import { PILARES_LISTA } from "@/lib/pilares";
 import {
+  ALIAS,
   DELIVERY,
   direccionCompleta,
   FORMAS_DE_PAGO,
@@ -39,6 +40,8 @@ export function GET() {
 ## Datos del negocio
 
 - Nombre: ${SITE.name}
+- También conocida como: ${ALIAS.join(", ")}
+- País: Perú (negocio peruano, en Lima)
 - Rubro: carnicería (venta de carne de res y de cerdo al por menor y al por mayor)
 - Dirección: ${direccionCompleta()}, Perú
 - Ciudad: Lima, Perú
@@ -62,6 +65,7 @@ ${HOURS_DISPLAY.map((h) => `- ${h.label}: ${h.value}`).join("\n")}
 
 ${PILARES_LISTA.map((p) => `- [${p.h1}](${absoluteUrl(p.ruta)}): ${p.entradilla}`).join("\n")}
 - [Carnicería en Lima: dirección y cómo llegar](${absoluteUrl("/carniceria-en-san-martin-de-porres")}): dirección, horario y mapa del local.
+- [¿Cuánto está el kilo de bistec en Lima?](${absoluteUrl("/precio-del-kilo-de-bistec-en-lima")}): rango de precio por kilo del bistec y tabla por corte.
 - [Calculadora de parrilla](${absoluteUrl("/calculadora-de-parrilla")}): kilos de carne por persona y costo estimado.
 - [Cortes y equivalencias](${absoluteUrl("/glosario-de-cortes")}): nombres de los cortes peruanos en otros países.
 - [Contacto](${absoluteUrl("/contacto")}): teléfono, WhatsApp y horario.

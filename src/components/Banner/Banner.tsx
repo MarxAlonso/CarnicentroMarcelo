@@ -10,6 +10,7 @@ import banner1 from '../../assets/banner/banner1-vacas.webp';
 import banner2 from '../../assets/banner/banner2-vacas.webp';
 import banner3 from '../../assets/banner/banner4-cerdo.webp';
 import { BotonWhatsApp, BotonLlamar } from '@/components/WhatsApp/BotonWhatsApp';
+import { ADDRESS } from '@/lib/site';
 
 const bannerImages = [banner1, banner2, banner3];
 
@@ -95,7 +96,7 @@ export const Banner = () => {
                 <div className="max-w-2xl">
                     <p className="hero-enter mb-5 inline-flex items-center gap-2 rounded-full border border-cream/40 bg-black/35 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-cream">
                         <GiMeatCleaver className="text-base" aria-hidden="true" />
-                        Carnicería en Lima · Res y chancho
+                        Carnicería en {ADDRESS.zona}, {ADDRESS.district} · Lima, Perú
                     </p>
 
                     <h1

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MdCalculate, MdPlace, MdTranslate } from "react-icons/md";
+import { MdCalculate, MdPlace, MdPriceChange, MdTranslate } from "react-icons/md";
 import { getPost } from "@/content/posts";
 
 /**
@@ -12,6 +12,12 @@ import { getPost } from "@/content/posts";
  */
 
 const HERRAMIENTAS = [
+  {
+    href: "/precio-del-kilo-de-bistec-en-lima",
+    icono: MdPriceChange,
+    titulo: "Precio del kilo de bistec",
+    texto: "Cuánto está hoy, corte por corte, y cuál conviene según el plato.",
+  },
   {
     href: "/calculadora-de-parrilla",
     icono: MdCalculate,
@@ -55,7 +61,7 @@ export function GuiasYHerramientas() {
           Antes de pedir, resuelve tus dudas
         </h2>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {HERRAMIENTAS.map(({ href, icono: Icono, titulo, texto }) => (
             <Link
               key={href}

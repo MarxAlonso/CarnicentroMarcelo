@@ -40,7 +40,7 @@ const kanit = Kanit({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} | Carnicería en Lima con delivery`,
+    default: `${SITE.name} | Carnicería en Caquetá, Lima`,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
@@ -51,13 +51,13 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: SITE.locale,
     url: SITE.url,
-    title: `${SITE.name} | Carnicería en Lima con delivery`,
+    title: `${SITE.name} | Carnicería en Caquetá, Lima`,
     description: SITE.description,
     images: [{ url: SITE.ogImage, alt: `Logo de ${SITE.name}` }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} | Carnicería en Lima con delivery`,
+    title: `${SITE.name} | Carnicería en Caquetá, Lima`,
     description: SITE.description,
     images: [SITE.ogImage],
   },
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
   // donde beben Copilot y ChatGPT— sí las lee para situar el negocio.
   other: {
     "geo.region": "PE-LIM",
-    "geo.placename": "Lima",
+    "geo.placename": "San Martín de Porres, Lima, Perú",
   },
 };
 

@@ -14,7 +14,7 @@ import { CATALOGO } from "@/content/catalogo";
 import { buildBreadcrumbSchema, jsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: `${SITE.name} | Carnicería en Lima con delivery`,
+  title: `${SITE.name} | Carnicería en Caquetá, San Martín de Porres`,
   // 147 caracteres
   description: `Carnicería en ${ADDRESS.zona}, ${ADDRESS.district}, Lima: ${CATALOGO.length} cortes frescos de res y cerdo con precio por kilo. Delivery y pedidos por WhatsApp al ${SITE.phoneLocal}.`,
   alternates: { canonical: "/" },

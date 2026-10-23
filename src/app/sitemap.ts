@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/contacto"), lastModified: precios, changeFrequency: "monthly", priority: 0.7 },
     { url: url("/blog"), lastModified: new Date(ultimoArticulo), changeFrequency: "weekly", priority: 0.8 },
     { url: url("/carniceria-en-san-martin-de-porres"), lastModified: precios, changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/precio-del-kilo-de-bistec-en-lima"), lastModified: precios, changeFrequency: "weekly", priority: 0.8 },
     { url: url("/calculadora-de-parrilla"), lastModified: precios, changeFrequency: "monthly", priority: 0.7 },
     { url: url("/glosario-de-cortes"), lastModified: precios, changeFrequency: "monthly", priority: 0.7 },
     { url: url("/politica-de-privacidad"), changeFrequency: "yearly", priority: 0.2 },
