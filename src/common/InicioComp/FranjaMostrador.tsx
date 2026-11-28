@@ -23,8 +23,8 @@ const DATOS = [
   },
   {
     icono: GiScooter,
-    titulo: 'Delivery en Lima',
-    texto: `Pedidos con ${DELIVERY.anticipacionHoras} horas de anticipación.`,
+    titulo: 'Envío a todo Lima',
+    texto: `Pedidos con ${DELIVERY.anticipacionHoras} horas de anticipación, de más de ${DELIVERY.minimoKg} kg. El envío se cobra aparte.`,
   },
   {
     icono: FaWhatsapp,

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cortesRelacionados, type Corte } from "@/content/catalogo";
+import { NotaEnvio } from "@/components/Envio/NotaEnvio";
 
 /**
  * Cortes relacionados.
@@ -61,6 +62,8 @@ export function RelatedProducts({ corte }: { corte: Corte }) {
                 S/ {rel.precio.toFixed(2)}
                 <span className="ml-1 text-sm font-medium text-ink-subtle">/ kg</span>
               </span>
+
+              <NotaEnvio />
 
               <span className="mt-auto pt-2 text-xs font-bold uppercase tracking-widest text-brand-ink transition-transform group-hover:translate-x-1">
                 Ver corte →

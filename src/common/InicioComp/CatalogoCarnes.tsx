@@ -6,7 +6,8 @@ import Link from 'next/link';
 import type { StaticImageData } from 'next/image';
 import { GiCow, GiPig, GiMeat } from 'react-icons/gi';
 import { FaWhatsapp } from 'react-icons/fa';
-import { whatsappUrl } from '@/lib/site';
+import { whatsappPedidoUrl } from '@/lib/site';
+import { NotaEnvio } from '@/components/Envio/NotaEnvio';
 import lomofino from '../../assets/catalogoinicio/lomofino.webp';
 import chuletacerdo from '../../assets/catalogoinicio/chuletacerdo.webp';
 import bife from '../../assets/catalogoinicio/bife.webp';
@@ -211,10 +212,11 @@ export const CatalogoCarnes = () => {
                                     </Link>
                                 </h3>
                                 <p className="mt-1 flex-1 text-sm text-ink-muted">{producto.descripcion}</p>
+                                <NotaEnvio className="mt-3" />
 
                                 <div className="mt-4 flex items-center gap-2">
                                     <a
-                                        href={whatsappUrl(`Hola, quiero pedir ${producto.nombre}. ¿Está disponible?`)}
+                                        href={whatsappPedidoUrl(`Hola, quiero pedir ${producto.nombre}. ¿Está disponible?`)}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label={`Pedir ${producto.nombre} por WhatsApp`}

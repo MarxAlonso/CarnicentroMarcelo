@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FaqVisible } from "@/components/Pilar/FaqVisible";
 import { MapaUbicacion } from "@/components/Ubicacion/MapaUbicacion";
 import { CATALOGO, cortesPorTipo } from "@/content/catalogo";
-import {
+import { ENVIO,
   ADDRESS,
   ALIAS,
   FORMAS_DE_PAGO,
@@ -71,7 +71,7 @@ const FAQS: Faq[] = [
   {
     pregunta: "Si no puedo ir al local, ¿hacen delivery?",
     respuesta:
-      "Sí. Entregamos a domicilio en Lima con pedido coordinado por WhatsApp un día antes, empacado y con cadena de frío.",
+      `Sí. Coordinas el pedido por WhatsApp un día antes y llega empacado y con cadena de frío. ${ENVIO.detalle}`,
   },
 ];
 

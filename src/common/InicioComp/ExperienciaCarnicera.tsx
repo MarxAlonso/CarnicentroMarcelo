@@ -113,7 +113,7 @@ const ExperienciaCarnicera: React.FC = () => {
               la pieza correcta.&rdquo; — Marcelo, Maestro Carnicero.
             </div>
             <div className="flex flex-wrap gap-3 pt-2">
-              <BotonWhatsApp mensaje="Hola, quiero que me recomienden un corte.">
+              <BotonWhatsApp pedido={false} mensaje="Hola, quiero que me recomienden un corte.">
                 Consultar a un carnicero
               </BotonWhatsApp>
               <BotonLlamar tono="marca" />

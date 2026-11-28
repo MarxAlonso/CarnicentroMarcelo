@@ -95,7 +95,7 @@ export function ProductTabs({ corte }: { corte: Corte }) {
 
           <p className="text-sm text-ink-subtle">
             Las cantidades son orientativas. Confirmamos el peso exacto y el total antes de preparar
-            el pedido.
+            el pedido. Los montos no incluyen el envío, que se cobra aparte.
           </p>
         </div>
       ),

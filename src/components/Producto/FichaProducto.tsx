@@ -32,7 +32,7 @@ export function metadataDeCorte(tipo: TipoCarne, slug: string): Metadata {
   const titulo = `${corte.nombre} — Precio por Kilo en Lima`;
   const descripcion = `${corte.nombre} de ${nombreTipo} fresco a S/ ${corte.precio.toFixed(
     2
-  )} el kilo. ${corte.platos ? `Ideal para ${corte.platos[0].toLowerCase()}. ` : ""}Delivery en Lima por WhatsApp.`;
+  )} el kilo. ${corte.platos ? `Ideal para ${corte.platos[0].toLowerCase()}. ` : ""}Envío a Lima en pedidos de más de 3 kg.`;
 
   return {
     title: titulo,

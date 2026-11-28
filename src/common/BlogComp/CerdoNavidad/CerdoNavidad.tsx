@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArticleLayout, TablaArticulo } from "@/components/Blog/ArticleLayout";
 import { corteDe, costoPorPersona, kilosPara, soles } from "@/content/catalogo";
 import { getPost } from "@/content/posts";
-import { whatsappUrl } from "@/lib/site";
+import { whatsappPedidoUrl } from "@/lib/site";
 
 /**
  * Cerdo para Navidad.
@@ -136,7 +136,7 @@ export default function CerdoNavidad() {
         Escríbenos con el número de invitados y el corte que te interesa y calculamos el pedido por
         gramaje.{" "}
         <a
-          href={whatsappUrl("Hola, quiero reservar cerdo para Navidad. Somos __ invitados.")}
+          href={whatsappPedidoUrl("Hola, quiero reservar cerdo para Navidad. Somos __ invitados.")}
           target="_blank"
           rel="noopener noreferrer"
           className="font-medium text-brand-ink hover:underline"

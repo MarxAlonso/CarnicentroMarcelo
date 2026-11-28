@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { FaWhatsapp } from "react-icons/fa";
-import { whatsappUrl } from "@/lib/site";
+import { DELIVERY, whatsappPedidoUrl } from "@/lib/site";
 
 /**
  * Calculadora de parrilla.
@@ -203,14 +203,14 @@ export function CalculadoraParrilla({ cortes }: { cortes: CorteParrilla[] }) {
             </div>
 
             <p className="mt-3 text-sm text-ink-subtle">
-              Cálculo orientativo con los precios por kilo publicados en la web. El total se
+              Cálculo orientativo con los precios por kilo publicados en la web, sin incluir el envío, que se cobra aparte y aplica a pedidos de más de {DELIVERY.minimoKg} kg. El total se
               redondea hacia arriba al medio kilo y se reparte entre los cortes elegidos.
               {resultado.sinKilos > 0 &&
                 " Con tan pocas personas conviene elegir menos cortes: algunos de los marcados se quedaron sin kilos."}
             </p>
 
             <a
-              href={whatsappUrl(mensaje)}
+              href={whatsappPedidoUrl(mensaje)}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-deep"

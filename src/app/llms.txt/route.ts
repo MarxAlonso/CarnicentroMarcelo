@@ -5,6 +5,7 @@ import {
   ALIAS,
   DELIVERY,
   direccionCompleta,
+  ENVIO,
   FORMAS_DE_PAGO,
   HOURS_DISPLAY,
   PRECIOS_ACTUALIZADOS,
@@ -60,6 +61,7 @@ ${HOURS_DISPLAY.map((h) => `- ${h.label}: ${h.value}`).join("\n")}
 1. Escribir por WhatsApp al ${SITE.phoneDisplay} con los cortes y los kilos que se necesitan.
 2. ${SITE.name} confirma la disponibilidad, el total y la hora aproximada de entrega.
 3. El pedido se coordina con ${DELIVERY.anticipacionHoras} horas de anticipación y se entrega a domicilio en Lima, cortado y porcionado el mismo día.
+4. ${ENVIO.detalle}
 
 ## Páginas principales
 

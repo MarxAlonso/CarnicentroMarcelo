@@ -6,7 +6,7 @@ import { MdAccessTime, MdLocalShipping, MdPayments, MdAcUnit } from "react-icons
 import { FaqVisible } from "@/components/Pilar/FaqVisible";
 import { ArticulosDelPilar } from "@/components/Pilar/ArticulosDelPilar";
 import { PILARES } from "@/lib/pilares";
-import { DELIVERY, DISTRITOS, HOURS_DISPLAY, SITE, whatsappUrl } from "@/lib/site";
+import { DELIVERY, DISTRITOS, ENVIO, HOURS_DISPLAY, SITE, whatsappPedidoUrl } from "@/lib/site";
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -37,7 +37,7 @@ const COMO_FUNCIONA = [
   {
     paso: "Confirmamos y agendamos",
     texto:
-      "Te respondemos con disponibilidad, el total y la hora aproximada de entrega. El pedido se confirma con un día de anticipación.",
+      "Te respondemos con disponibilidad, el total, el costo del envío a tu distrito y la hora aproximada de entrega. El pedido se confirma con un día de anticipación.",
   },
   {
     paso: "Cortamos el mismo día",
@@ -77,7 +77,7 @@ export default function DeliveryPage() {
 
           <div className="mt-7 flex flex-wrap gap-3">
             <a
-              href={whatsappUrl("Hola, quiero coordinar un delivery de carne. Mi distrito es:")}
+              href={whatsappPedidoUrl("Hola, quiero coordinar un delivery de carne.")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-deep"
@@ -102,14 +102,15 @@ export default function DeliveryPage() {
           Cómo funciona el delivery
         </h2>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <Dato icon={<MdAccessTime />} titulo="Anticipación">
             {DELIVERY.anticipacionHoras} horas antes de la entrega
           </Dato>
           <Dato icon={<MdLocalShipping />} titulo="Pedido mínimo">
-            {DELIVERY.minimoSoles !== null
-              ? `S/ ${DELIVERY.minimoSoles}`
-              : "Se confirma al coordinar"}
+            Más de {DELIVERY.minimoKg} kg para envío
+          </Dato>
+          <Dato icon={<MdLocalShipping />} titulo="Costo de envío">
+            Se cobra aparte, según el distrito
           </Dato>
           <Dato icon={<MdAcUnit />} titulo="Cadena de frío">
             Empaque sellado y contenedor térmico
@@ -118,6 +119,13 @@ export default function DeliveryPage() {
             Efectivo, Yape y Plin
           </Dato>
         </div>
+
+        <p className="mt-6 leading-relaxed text-ink-muted">
+          {ENVIO.detalle}{" "}
+          <Link href={ENVIO.ruta} className="font-semibold text-brand-ink underline underline-offset-4">
+            Cómo funciona el envío
+          </Link>
+        </p>
 
         <ol className="mt-10 grid gap-5 md:grid-cols-2">
           {COMO_FUNCIONA.map((item, i) => (
@@ -159,8 +167,8 @@ export default function DeliveryPage() {
             </>
           ) : (
             <p className="mt-3 max-w-2xl text-ink-muted">
-              Entregamos en Lima Metropolitana. Escríbenos con tu distrito y te confirmamos la
-              disponibilidad de ruta para el día que necesitas el pedido.
+              Enviamos a todo Lima los pedidos de más de {DELIVERY.minimoKg} kilos. Escríbenos con tu distrito y te confirmamos el costo del envío y
+              la disponibilidad de ruta para el día que necesitas el pedido.
             </p>
           )}
 

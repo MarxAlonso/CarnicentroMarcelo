@@ -23,6 +23,7 @@ import LomoSaltado from "@/common/BlogComp/LomoSaltado/LomoSaltado";
 import PlatosPorRegion from "@/common/BlogComp/PlatosPorRegion/PlatosPorRegion";
 import CarneParaCaldo from "@/common/BlogComp/CarneParaCaldo/CarneParaCaldo";
 import ChuletaJugosa from "@/common/BlogComp/ChuletaJugosa/ChuletaJugosa";
+import EnviosLima from "@/common/BlogComp/EnviosLima/EnviosLima";
 import { ArticulosDelPilar } from "@/components/Pilar/ArticulosDelPilar";
 import { PILARES } from "@/lib/pilares";
 import { getPost, postsPublicados } from "@/content/posts";
@@ -38,6 +39,7 @@ import Link from "next/link";
  * escribir su componente y añadir la entrada aquí.
  */
 const CUERPOS: Record<string, React.ComponentType> = {
+  "envios-a-todo-lima": EnviosLima,
   "importancia-carne-res": HierroZincB12,
   "beneficios-nutritivos-carne-res": NutricionPorCorte,
   "beneficios-carne-gym": ProteinaYEntrenamiento,

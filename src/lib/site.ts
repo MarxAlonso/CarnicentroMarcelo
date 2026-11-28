@@ -119,11 +119,25 @@ export const DISTRITOS: string[] = [];
  */
 export const PRECIOS_ACTUALIZADOS = "2026-09-13";
 
-/** Pedido mínimo y envío, por confirmar. `null` = todavía no se declara en la web. */
+/**
+ * Condiciones de reparto. Solo hay envío para pedidos de más de `minimoKg`.
+ * `costoEnvioSoles` en `null` = el monto no se publica.
+ */
 export const DELIVERY = {
-  minimoSoles: null as number | null,
+  minimoKg: 3,
   costoEnvioSoles: null as number | null,
   anticipacionHoras: 24,
+} as const;
+
+/**
+ * Condición del envío: se reparte a todo Lima los pedidos de más de 3 kilos y
+ * se cobra aparte del precio por kilo. El monto no se publica; se coordina por
+ * WhatsApp según el distrito.
+ */
+export const ENVIO = {
+  corto: `Envío en pedidos de más de ${DELIVERY.minimoKg} kg, con costo adicional`,
+  detalle: `Enviamos a todo Lima los pedidos de más de ${DELIVERY.minimoKg} kilos. El envío se cobra aparte del precio de la carne y su costo se coordina por WhatsApp según tu distrito.`,
+  ruta: "/blog/envios-a-todo-lima",
 } as const;
 
 /** Publicadas también en el pilar de delivery: si cambian, cambian aquí. */
@@ -141,6 +155,13 @@ export const ADSENSE_PUB_ID = "pub-7330512160006531";
 export function whatsappUrl(mensaje?: string) {
   const base = `https://wa.me/${SITE.whatsapp}`;
   return mensaje ? `${base}?text=${encodeURIComponent(mensaje)}` : base;
+}
+
+/** Enlace para pedidos: pregunta el costo del envío en el mismo mensaje. */
+export function whatsappPedidoUrl(mensaje: string) {
+  return whatsappUrl(
+    `${mensaje}\n\nSi es con envío (pedidos de más de ${DELIVERY.minimoKg} kg), mi distrito es: \n(Sé que el envío se cobra aparte, ¿cuánto sale?)`
+  );
 }
 
 export function absoluteUrl(path = "/") {

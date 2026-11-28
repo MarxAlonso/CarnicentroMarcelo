@@ -34,6 +34,18 @@ export type Post = {
 export const POSTS: Post[] = [
   // ─────────── Publicados ───────────
   {
+    slug: "envios-a-todo-lima",
+    titulo: "Enviamos carne a todo Lima: cómo se pide y cómo se cobra el envío",
+    descripcion:
+      "Repartimos a todo Lima pedidos de más de 3 kilos. El envío se cobra aparte y su costo se coordina por WhatsApp.",
+    objetivo: "envío de carne a todo Lima",
+    intencion: "compra",
+    pilar: "delivery",
+    estado: "publicado",
+    categoria: "Envíos",
+    publicado: "2026-11-28",
+  },
+  {
     slug: "importancia-carne-res",
     titulo: "Hierro, zinc y vitamina B12: lo que aporta la carne de res",
     descripcion:

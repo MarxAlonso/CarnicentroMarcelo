@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
-import { whatsappUrl, DELIVERY } from "@/lib/site";
+import { whatsappUrl, ENVIO } from "@/lib/site";
 
 /**
  * Franja de confianza al pie de la ficha.
@@ -23,10 +23,10 @@ export function TrustBanner({ nombre }: { nombre: string }) {
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-cream/90">
             Nada sale del mostrador congelado para venderse como fresco. Coordinas por WhatsApp con
-            un día de anticipación
-            {DELIVERY.minimoSoles !== null ? `, desde S/ ${DELIVERY.minimoSoles} de pedido` : ""} y
+            un día de anticipación y
             llega empacado y porcionado como lo pediste.
           </p>
+          <p className="mt-3 text-[15px] font-semibold leading-relaxed text-cream">{ENVIO.detalle}</p>
         </div>
 
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row md:flex-col">

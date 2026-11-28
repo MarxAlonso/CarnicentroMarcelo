@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { GiWeight } from "react-icons/gi";
 import type { Corte } from "@/content/catalogo";
+import { NotaEnvio } from "@/components/Envio/NotaEnvio";
 
 /**
  * Tarjeta de corte de cerdo.
@@ -52,6 +53,7 @@ export const ProductCard = ({ corte }: { corte: Corte }) => {
             Ver corte →
           </span>
         </div>
+        <NotaEnvio className="mt-3" />
       </div>
     </article>
   );

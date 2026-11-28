@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaChevronDown } from 'react-icons/fa';
 import { buildFaqSchema, jsonLd, type Faq } from '@/lib/schema';
-import { DELIVERY, FORMAS_DE_PAGO, HOURS_DISPLAY, SITE } from '@/lib/site';
+import { DELIVERY, ENVIO, FORMAS_DE_PAGO, HOURS_DISPLAY, SITE } from '@/lib/site';
 import { BotonWhatsApp } from '@/components/WhatsApp/BotonWhatsApp';
 import { cortesPorTipo } from '@/content/catalogo';
 
@@ -38,7 +38,11 @@ const faqs: Faq[] = [
   },
   {
     pregunta: "¿Hacen delivery de carne en Lima?",
-    respuesta: `Sí. Llevamos carne de res y cerdo fresca a domicilio en Lima. El pedido se arma por WhatsApp al ${SITE.phoneLocal}, se confirma con un día de anticipación y se entrega empacado y porcionado.`
+    respuesta: `Sí. Llevamos carne de res y cerdo fresca a domicilio en Lima. El pedido se arma por WhatsApp al ${SITE.phoneLocal}, se confirma con un día de anticipación y se entrega empacado y porcionado. ${ENVIO.detalle}`
+  },
+  {
+    pregunta: "¿El envío tiene costo y hay pedido mínimo?",
+    respuesta: `Sí. ${ENVIO.detalle}`
   },
   {
     pregunta: "¿Cuánto está el kilo de bistec?",
@@ -107,7 +111,7 @@ const FAQSection: React.FC = () => {
 
         <div data-reveal="fade" className="mt-12 text-center">
           <p className="mb-4 font-medium text-ink-muted">¿Aún tienes dudas?</p>
-          <BotonWhatsApp mensaje="Hola, tengo una consulta sobre sus cortes.">
+          <BotonWhatsApp pedido={false} mensaje="Hola, tengo una consulta sobre sus cortes.">
             Pregúntanos por WhatsApp
           </BotonWhatsApp>
         </div>

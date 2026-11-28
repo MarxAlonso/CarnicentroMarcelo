@@ -214,8 +214,9 @@ Mientras lo estén, el sitio funciona pero pierde posicionamiento local:
 - `DISTRITOS` — la lista real de reparto. Alimenta el `areaServed` y el listado
   visible de la página de delivery. «Lima Metropolitana» a secas no posiciona
   en ninguna búsqueda por zona; el nombre del distrito, sí.
-- `DELIVERY.minimoSoles` y `costoEnvioSoles` — mientras sean `null`, la página
-  dice «se confirma al coordinar» en lugar de inventar una cifra.
+- `DELIVERY.minimoKg` (hoy 3: solo hay envío para pedidos de más de esos kilos)
+  y `ENVIO` — la condición de envío que se muestra en productos, textos y asistente.
+  Algunas frases la repiten a mano: al cambiar los kilos, buscar «3 kilos» y «3 kg».
 
 ## Despliegue
 

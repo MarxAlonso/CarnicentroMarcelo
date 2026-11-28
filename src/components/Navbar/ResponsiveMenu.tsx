@@ -7,7 +7,7 @@ import { NavbarMenu } from "./NavbarData";
 import { FaWhatsapp } from "react-icons/fa";
 import { MdKeyboardArrowDown, MdClose } from "react-icons/md";
 import { BuscadorCarnes } from "@/components/Buscador/BuscadorCarnes";
-import { SITE, whatsappUrl } from "@/lib/site";
+import { SITE, whatsappPedidoUrl } from "@/lib/site";
 
 /**
  * Menú móvil.
@@ -129,7 +129,7 @@ export const ResponsiveMenu = ({
 
       <div className="shrink-0 border-t border-cream/20 p-4">
         <a
-          href={whatsappUrl("Hola, quiero hacer un pedido.")}
+          href={whatsappPedidoUrl("Hola, quiero hacer un pedido.")}
           target="_blank"
           rel="noopener noreferrer"
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-cream py-3.5 font-semibold text-brand-ink-deep transition-transform duration-200 active:scale-95"

@@ -52,6 +52,8 @@ export const ContactGrid: React.FC = () => {
           día de anticipación para organizar rutas y tiempos.
         </p>
         <ul className="mt-3 text-sm text-ink-muted list-disc pl-5">
+          <li>Envío a todo Lima en pedidos de más de 3 kg.</li>
+          <li>El envío se cobra aparte y se coordina por WhatsApp.</li>
           <li>Entrega coordinada y confirmada previamente.</li>
           <li>Horarios de entrega según disponibilidad de ruta.</li>
           <li>Empaque seguro y cadena de frío garantizada.</li>

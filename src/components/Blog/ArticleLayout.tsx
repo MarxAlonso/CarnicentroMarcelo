@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PILARES } from "@/lib/pilares";
-import { whatsappUrl } from "@/lib/site";
+import { ENVIO, whatsappPedidoUrl } from "@/lib/site";
 import type { Post } from "@/content/posts";
 
 /**
@@ -69,6 +69,11 @@ export function ArticleLayout({
         <div className="rounded-2xl border border-brand/20 bg-surface-warm/50 p-7">
           <h2 className="font-display text-2xl font-bold text-brand-ink-deep">{pilar.h1}</h2>
           <p className="mt-3 leading-relaxed text-ink-muted">{pilar.entradilla}</p>
+          <p className="mt-3 text-sm font-semibold text-ink">
+            <Link href={ENVIO.ruta} className="underline underline-offset-4 hover:text-brand-ink">
+              {ENVIO.corto}
+            </Link>
+          </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href={pilar.ruta}
@@ -77,7 +82,7 @@ export function ArticleLayout({
               Ver cortes y precios
             </Link>
             <a
-              href={whatsappUrl(`Hola, leí "${post.titulo}" y quiero hacer un pedido.`)}
+              href={whatsappPedidoUrl(`Hola, leí "${post.titulo}" y quiero hacer un pedido.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-lg border border-brand px-5 py-3 font-semibold text-brand-ink transition-colors hover:bg-surface"

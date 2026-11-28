@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Corte } from "@/content/catalogo";
-import { whatsappUrl } from "@/lib/site";
+import { ENVIO, whatsappPedidoUrl } from "@/lib/site";
 
 /**
  * Tabla de precios por kilo.
@@ -92,7 +92,7 @@ export function TablaPrecios({
                 </td>
                 <td className="whitespace-nowrap px-5 py-4 text-right">
                   <a
-                    href={whatsappUrl(`Hola, quiero pedir ${corte.nombre}. ¿Está disponible?`)}
+                    href={whatsappPedidoUrl(`Hola, quiero pedir ${corte.nombre}. ¿Está disponible?`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-block rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-deep"
@@ -109,6 +109,12 @@ export function TablaPrecios({
       <p className="mt-4 text-sm text-ink-subtle">
         Los precios pueden variar según el abastecimiento del día. Confirmamos el total por WhatsApp
         antes de preparar el pedido.
+      </p>
+      <p className="mt-2 text-sm font-semibold text-ink-muted">
+        Los precios no incluyen el envío. {ENVIO.detalle}{" "}
+        <Link href={ENVIO.ruta} className="text-brand-ink underline underline-offset-4">
+          Cómo funciona el envío
+        </Link>
       </p>
     </section>
   );

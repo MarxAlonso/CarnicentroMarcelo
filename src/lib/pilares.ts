@@ -10,7 +10,7 @@
  */
 import type { Pilar } from "@/content/posts";
 import type { Faq } from "./schema";
-import { HOURS_DISPLAY } from "./site";
+import { ENVIO, HOURS_DISPLAY } from "./site";
 
 export type PilarDef = {
   id: Pilar;
@@ -38,7 +38,7 @@ export const PILARES: Record<Pilar, PilarDef> = {
     objetivo: "precio carne de res Lima",
     h1: "Carne de res en Lima: cortes y precio por kilo",
     entradilla:
-      "Vendemos 23 cortes de res frescos con precio por kilo publicado, desde carne molida hasta lomo fino. Los pedidos se coordinan por WhatsApp con un día de anticipación y se entregan a domicilio en Lima.",
+      "Vendemos 23 cortes de res frescos con precio por kilo publicado, desde carne molida hasta lomo fino. Los pedidos se coordinan por WhatsApp con un día de anticipación y se entregan a domicilio en todo Lima en pedidos de más de 3 kilos, con el envío cobrado aparte.",
     faqs: [
       {
         pregunta: "¿Cuánto cuesta el kilo de carne de res?",
@@ -48,7 +48,7 @@ export const PILARES: Record<Pilar, PilarDef> = {
       {
         pregunta: "¿Hacen delivery de carne de res en Lima?",
         respuesta:
-          "Sí. Coordinamos la entrega por WhatsApp con un día de anticipación para organizar la ruta y mantener la cadena de frío. La carne se entrega empacada y porcionada según lo que pidas.",
+          `Sí. Coordinamos la entrega por WhatsApp con un día de anticipación para organizar la ruta y mantener la cadena de frío. La carne se entrega empacada y porcionada según lo que pidas. ${ENVIO.detalle}`,
       },
       {
         pregunta: "¿Puedo pedir el corte porcionado a un gramaje específico?",
@@ -103,7 +103,7 @@ export const PILARES: Record<Pilar, PilarDef> = {
       {
         pregunta: "¿Hacen delivery de cerdo en Lima?",
         respuesta:
-          "Sí, con la misma coordinación que la carne de res: se agenda por WhatsApp con un día de anticipación y se entrega a domicilio.",
+          `Sí, con la misma coordinación que la carne de res: se agenda por WhatsApp con un día de anticipación y se entrega a domicilio. ${ENVIO.detalle}`,
       },
     ],
   },
@@ -119,12 +119,16 @@ export const PILARES: Record<Pilar, PilarDef> = {
     objetivo: "delivery de carne Lima",
     h1: "Delivery de carne en Lima",
     entradilla:
-      "Llevamos carne de res y cerdo fresca a domicilio en Lima. El pedido se arma por WhatsApp, se confirma con un día de anticipación y se entrega empacado y porcionado, manteniendo la cadena de frío de principio a fin.",
+      "Llevamos carne de res y cerdo fresca a domicilio en todo Lima en pedidos de más de 3 kilos, con el envío cobrado aparte. El pedido se arma por WhatsApp, se confirma con un día de anticipación y se entrega empacado y porcionado, manteniendo la cadena de frío de principio a fin.",
     faqs: [
       {
         pregunta: "¿Cómo hago un pedido a domicilio?",
         respuesta:
           "Escríbenos por WhatsApp con los cortes y los kilos que necesitas, tu distrito y la fecha en que quieres recibirlo. Te confirmamos disponibilidad, el total y la hora aproximada de entrega.",
+      },
+      {
+        pregunta: "¿Cuánto cuesta el envío?",
+        respuesta: ENVIO.detalle,
       },
       {
         pregunta: "¿Con cuánta anticipación debo pedir?",

@@ -1,5 +1,5 @@
 import { FaWhatsapp } from "react-icons/fa";
-import { whatsappUrl } from "@/lib/site";
+import { whatsappPedidoUrl } from "@/lib/site";
 
 /**
  * Botón flotante de WhatsApp, presente en todas las páginas.
@@ -12,7 +12,7 @@ import { whatsappUrl } from "@/lib/site";
 export function WhatsAppFlotante() {
   return (
     <a
-      href={whatsappUrl("Hola, quiero hacer un pedido de carne.")}
+      href={whatsappPedidoUrl("Hola, quiero hacer un pedido de carne.")}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Hacer un pedido por WhatsApp"

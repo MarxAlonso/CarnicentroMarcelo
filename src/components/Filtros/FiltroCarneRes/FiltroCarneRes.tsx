@@ -7,6 +7,7 @@ import { GiMeat, GiWeight } from 'react-icons/gi';
 
 import { cortesPorTipo } from '@/content/catalogo';
 import { categorias } from '../data/categorias';
+import { NotaEnvio } from '@/components/Envio/NotaEnvio';
 
 /**
  * Catálogo filtrable de cortes de res.
@@ -145,6 +146,7 @@ export const FiltroCarneRes = () => {
                                     Ver corte →
                                 </span>
                             </div>
+                            <NotaEnvio className="mt-3" />
                         </div>
                     </article>
                 ))}

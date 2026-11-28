@@ -1,6 +1,6 @@
 import { FaWhatsapp } from "react-icons/fa";
 import { MdPhone } from "react-icons/md";
-import { SITE, whatsappUrl } from "@/lib/site";
+import { SITE, whatsappPedidoUrl, whatsappUrl } from "@/lib/site";
 
 /**
  * Los dos botones de contacto de la web, en un solo sitio.
@@ -24,6 +24,8 @@ type BotonWhatsAppProps = {
   /** Texto con el que se abre el chat. Que diga de qué sección viene el pedido. */
   mensaje?: string;
   children?: React.ReactNode;
+  /** `false` en los botones de consulta, que no llevan la pregunta del envío. */
+  pedido?: boolean;
   tamano?: Tamano;
   className?: string;
   style?: React.CSSProperties;
@@ -32,13 +34,14 @@ type BotonWhatsAppProps = {
 export function BotonWhatsApp({
   mensaje = "Hola, quiero hacer un pedido.",
   children = "Pedir por WhatsApp",
+  pedido = true,
   tamano = "lg",
   className = "",
   style,
 }: BotonWhatsAppProps) {
   return (
     <a
-      href={whatsappUrl(mensaje)}
+      href={pedido ? whatsappPedidoUrl(mensaje) : whatsappUrl(mensaje)}
       target="_blank"
       rel="noopener noreferrer"
       style={style}

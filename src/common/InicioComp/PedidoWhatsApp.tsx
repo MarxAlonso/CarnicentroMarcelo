@@ -21,11 +21,11 @@ const PASOS = [
   },
   {
     titulo: 'Te confirmamos precio y entrega',
-    texto: `Respondemos con la disponibilidad, el total y la hora aproximada. El pedido se cierra con ${DELIVERY.anticipacionHoras} horas de anticipación.`,
+    texto: `Respondemos con la disponibilidad, el total, el costo del envío y la hora aproximada. El pedido se cierra con ${DELIVERY.anticipacionHoras} horas de anticipación.`,
   },
   {
     titulo: 'Recibe tu carne fresca',
-    texto: 'Cortada y porcionada el mismo día, empacada y entregada a domicilio en Lima.',
+    texto: 'Cortada y porcionada el mismo día, empacada y entregada a domicilio en todo Lima en pedidos de más de 3 kg. El envío se cobra aparte.',
   },
 ];
 

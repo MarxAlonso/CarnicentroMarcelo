@@ -8,7 +8,7 @@ import { ArticulosDelPilar } from "@/components/Pilar/ArticulosDelPilar";
 import { TablaPrecios } from "@/components/Pilar/TablaPrecios";
 import { cortesPorTipo } from "@/content/catalogo";
 import { PILARES } from "@/lib/pilares";
-import { PRECIOS_ACTUALIZADOS, whatsappUrl } from "@/lib/site";
+import { PRECIOS_ACTUALIZADOS, whatsappPedidoUrl } from "@/lib/site";
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -65,7 +65,7 @@ export default function CarneDeResPage() {
         <p className="mt-5 text-lg leading-relaxed text-ink-muted">{pilar.entradilla}</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a
-            href={whatsappUrl("Hola, quiero hacer un pedido de carne de res.")}
+            href={whatsappPedidoUrl("Hola, quiero hacer un pedido de carne de res.")}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-lg bg-brand px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-deep"

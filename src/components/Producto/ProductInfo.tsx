@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 import { MdVerified, MdAcUnit, MdLocalShipping, MdContentCut } from "react-icons/md";
 import { GiCow, GiPig } from "react-icons/gi";
 import type { Corte } from "@/content/catalogo";
-import { SITE, whatsappUrl, HOURS_DISPLAY, PRECIOS_ACTUALIZADOS } from "@/lib/site";
+import { SITE, DELIVERY, ENVIO, whatsappPedidoUrl, HOURS_DISPLAY, PRECIOS_ACTUALIZADOS } from "@/lib/site";
 
 /**
  * Ficha de compra.
@@ -27,7 +28,7 @@ const GARANTIAS = [
   { Icon: MdVerified, titulo: "Corte del día", texto: "Se prepara el mismo día de la entrega" },
   { Icon: MdContentCut, titulo: "Cortado a tu medida", texto: "Dinos el grosor o el gramaje por porción" },
   { Icon: MdAcUnit, titulo: "Cadena de frío", texto: "Empaque sellado y contenedor térmico" },
-  { Icon: MdLocalShipping, titulo: "Delivery en Lima", texto: "Coordinado con un día de anticipación" },
+  { Icon: MdLocalShipping, titulo: "Envío a todo Lima", texto: `Más de ${DELIVERY.minimoKg} kg, con costo adicional` },
 ];
 
 export function ProductInfo({ corte }: { corte: Corte }) {
@@ -114,7 +115,7 @@ export function ProductInfo({ corte }: { corte: Corte }) {
 
         <div className="flex flex-col">
           <span className="text-xs font-semibold uppercase tracking-wide text-ink-subtle">
-            Total
+            Total sin envío
           </span>
           <span className="text-xl font-bold tabular-nums text-brand-ink">
             S/ {total.toFixed(2)}
@@ -122,8 +123,23 @@ export function ProductInfo({ corte }: { corte: Corte }) {
         </div>
       </div>
 
+      <div className="mt-4 rounded-md border border-brand/30 bg-surface-warm/60 px-4 py-3">
+        <p className="text-sm leading-relaxed text-ink-muted">
+          <b className="text-ink">El envío se cobra aparte.</b> {ENVIO.detalle}{" "}
+          <Link href={ENVIO.ruta} className="font-semibold text-brand-ink underline underline-offset-4">
+            Ver cómo funciona
+          </Link>
+        </p>
+        {kg <= DELIVERY.minimoKg && (
+          <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+            Con {kg} kg de este corte, para pedir envío suma otros cortes hasta superar los{" "}
+            {DELIVERY.minimoKg} kg, o recoge tu pedido en el local.
+          </p>
+        )}
+      </div>
+
       <a
-        href={whatsappUrl(mensaje)}
+        href={whatsappPedidoUrl(mensaje)}
         target="_blank"
         rel="noopener noreferrer"
         className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-md bg-brand text-sm font-semibold tracking-wide text-white transition-all duration-200 hover:scale-[1.01] hover:bg-brand-deep active:scale-[0.99]"

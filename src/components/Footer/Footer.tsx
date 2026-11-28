@@ -3,7 +3,7 @@ import Image from "next/image";
 import { FaWhatsapp } from 'react-icons/fa';
 import { GiCow, GiPig, GiMeat } from 'react-icons/gi';
 import { MdPhone, MdLocationOn } from 'react-icons/md';
-import { ALIAS, direccionCompleta, mapaUrl } from '@/lib/site';
+import { whatsappPedidoUrl, ALIAS, direccionCompleta, mapaUrl } from '@/lib/site';
 //MdEmail, MdLocationOn
 export const Footer = () => {
     return (
@@ -98,7 +98,7 @@ export const Footer = () => {
                                 </a>
                             </li>
                             <li className="mt-4">
-                                <a href="https://wa.me/51984620910" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2 rounded-lg hover:bg-brand-deep transition-colors">
+                                <a href={whatsappPedidoUrl("Hola, quiero hacer un pedido.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2 rounded-lg hover:bg-brand-deep transition-colors">
                                     <FaWhatsapp className="text-xl" />
                                     Pedidos por WhatsApp
                                 </a>

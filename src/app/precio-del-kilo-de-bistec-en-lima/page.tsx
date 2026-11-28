@@ -5,7 +5,7 @@ import { TablaPrecios } from "@/components/Pilar/TablaPrecios";
 import { FaqVisible } from "@/components/Pilar/FaqVisible";
 import { BotonWhatsApp, BotonLlamar } from "@/components/WhatsApp/BotonWhatsApp";
 import { cortesPorTipo } from "@/content/catalogo";
-import { ADDRESS, PRECIOS_ACTUALIZADOS, SITE, fechaLarga } from "@/lib/site";
+import { ADDRESS, ENVIO, PRECIOS_ACTUALIZADOS, SITE, fechaLarga } from "@/lib/site";
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -69,7 +69,7 @@ const FAQS: Faq[] = [
   },
   {
     pregunta: "¿Puedo pedir el bistec ya cortado y por delivery?",
-    respuesta: `Sí. Indícanos el corte, los kilos y el grosor por WhatsApp al ${SITE.phoneDisplay}; lo cortamos a pedido y lo entregamos a domicilio en Lima con un día de anticipación, o lo recoges en el local de ${ADDRESS.zona}, ${ADDRESS.district}.`,
+    respuesta: `Sí. Indícanos el corte, los kilos y el grosor por WhatsApp al ${SITE.phoneDisplay}; lo cortamos a pedido y lo entregamos a domicilio en Lima con un día de anticipación, o lo recoges en el local de ${ADDRESS.zona}, ${ADDRESS.district}. ${ENVIO.detalle}`,
   },
 ];
 
